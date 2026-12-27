@@ -1,0 +1,558 @@
+<title>Isla pixelada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Isla 2D en pixel art estilo RPG de 16 bits, vista desde arriba, con mar, playa, bosque, casas, caminos y un muelle. Se genera de forma procedural a partir de una semilla; un botón crea otra isla y se puede cambiar entre día, atardecer y noche. Parecida a un mapa de mundo de un juego de rol clásico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Press+Start+2P&display=swap">
+<style>
+  /* Layout: a single framed map window with a compact control strip below, like an RPG world-map screen. */
+  :root {
+    --bg: #e3edf6;
+    --panel: #f8fbff;
+    --fg: #1a2240;
+    --muted: #55608a;
+    --line: #1a2240;
+    --accent: #d4452f;
+    --accent-fg: #ffffff;
+    --font-display: 'Press Start 2P', ui-monospace, monospace;
+    --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11152a;
+      --panel: #1b2042;
+      --fg: #e8ecff;
+      --muted: #9aa4d6;
+      --line: #04050d;
+      --accent: #ffb347;
+      --accent-fg: #1a1200;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11152a;
+    --panel: #1b2042;
+    --fg: #e8ecff;
+    --muted: #9aa4d6;
+    --line: #04050d;
+    --accent: #ffb347;
+    --accent-fg: #1a1200;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.5 var(--font-body);
+    padding-block: 28px 36px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  h1 { font: 400 clamp(15px, 3.6vw, 22px)/1.5 var(--font-display); margin: 0; text-wrap: balance; }
+  .sub { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+
+  .frame {
+    border: 4px solid var(--line);
+    box-shadow: 6px 6px 0 var(--line);
+    background: #2f78b8;
+    line-height: 0;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+  }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+  .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+  .label { font: 400 9px/1 var(--font-display); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+  button, input {
+    font: 400 10px/1 var(--font-display);
+    color: var(--fg);
+    background: var(--panel);
+    border: 3px solid var(--line);
+    box-shadow: 3px 3px 0 var(--line);
+    padding: 12px 14px;
+    border-radius: 0;
+    cursor: pointer;
+  }
+  input { cursor: text; width: 110px; font-variant-numeric: tabular-nums; }
+  button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button.primary { background: var(--accent); color: var(--accent-fg); }
+  button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+  .stats { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .sw { width: 14px; height: 14px; border: 2px solid var(--line); flex: none; }
+</style>
+
+<main class="wrap">
+  <header>
+    <h1>Isla pixelada</h1>
+    <p class="sub">Un mapa 2D de rol en pixel art. Cada semilla genera una isla distinta, con casas, caminos, bosque y un muelle.</p>
+  </header>
+
+  <div class="frame">
+    <canvas id="map" width="448" height="320" role="img" aria-label="Mapa en pixel art de una isla vista desde arriba, con playa, bosque, casas con caminos de tierra y un muelle de madera."></canvas>
+  </div>
+
+  <div class="controls">
+    <div class="field">
+      <span class="label">Isla</span>
+      <div class="group">
+        <button id="new" class="primary" type="button">Nueva isla</button>
+        <input id="seed" type="number" min="0" max="99999" step="1" inputmode="numeric" aria-label="Semilla de la isla">
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Hora del día</span>
+      <div class="group" role="group" aria-label="Hora del día">
+        <button type="button" data-mode="day" aria-pressed="true">Día</button>
+        <button type="button" data-mode="dusk" aria-pressed="false">Tarde</button>
+        <button type="button" data-mode="night" aria-pressed="false">Noche</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="stats" id="stats" aria-live="polite"></p>
+
+  <ul class="legend" aria-label="Leyenda del mapa">
+    <li><span class="sw" style="background:#2f78b8"></span>Mar profundo</li>
+    <li><span class="sw" style="background:#54b9dd"></span>Aguas bajas</li>
+    <li><span class="sw" style="background:#ebd78f"></span>Arena</li>
+    <li><span class="sw" style="background:#63b043"></span>Pasto</li>
+    <li><span class="sw" style="background:#8e929e"></span>Roca</li>
+    <li><span class="sw" style="background:#bd8f56"></span>Camino</li>
+    <li><span class="sw" style="background:#a97745"></span>Muelle</li>
+  </ul>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var W = 56, H = 40, T = 8;
+  var cv = document.getElementById('map');
+  var ctx = cv.getContext('2d');
+  var st = document.createElement('canvas');
+  st.width = W * T; st.height = H * T;
+  var sx = st.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  /* ---------- random helpers ---------- */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function hash(x, y, s) {
+    var h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  function vnoise(x, y, s) {
+    var x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+    var u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    var a = hash(x0, y0, s), b = hash(x0 + 1, y0, s), c = hash(x0, y0 + 1, s), d = hash(x0 + 1, y0 + 1, s);
+    return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
+  }
+  function fbm(x, y, s) {
+    return 0.55 * vnoise(x, y, s) + 0.3 * vnoise(x * 2, y * 2, s + 1) + 0.15 * vnoise(x * 4, y * 4, s + 2);
+  }
+
+  /* ---------- palette and sprites ---------- */
+  var K = {
+    deep:  ['#2f78b8', '#2a6fac'],
+    shal:  ['#54b9dd', '#4aaed3'],
+    sand:  ['#ebd78f', '#dcc77c', '#f6ebb8'],
+    grass: ['#63b043', '#57a23a', '#73c04f'],
+    rock:  ['#8e929e', '#7a7e8a', '#a6aab6'],
+    dirt:  ['#bd8f56', '#aa7b46', '#cda266']
+  };
+  var ROOFS = [['#c0432b', '#dc6a4c'], ['#3b73b9', '#63a0e0'], ['#3f9a6d', '#66c391'], ['#d08a2e', '#efb25a']];
+  var TREE = [
+    '..oooo..',
+    '.oLLggo.',
+    'oLLgggdo',
+    'oLggggdo',
+    'ogggdddo',
+    '.oodddo.',
+    '..otto..',
+    '..otto..'
+  ];
+  var TREE_PAL = { o: '#1d3b2b', L: '#86c453', g: '#50a03c', d: '#2f7035', t: '#6b4226' };
+  var PALM = [
+    '.gg..gg.',
+    'gGGggGGg',
+    '.gGGGGg.',
+    '..gttg..',
+    '...tt...',
+    '...tt...',
+    '..tt....',
+    '..tt....'
+  ];
+  var PALM_PAL = { g: '#3f9a3f', G: '#6cc04a', t: '#a8793f' };
+  var HOUSE = [
+    '....oooooooo....',
+    '...orrrrrrrro...',
+    '..orrrRrrrrrro..',
+    '.orrrrRrrrrrrro.',
+    'orrrrrrRrrrrrrro',
+    'oooooooooooooooo',
+    'owwwwwwwwwwwwwwo',
+    'owwwwwwwwwwwwwwo',
+    'owwbbwwwwwwbbwwo',
+    'owwbbwwwwwwbbwwo',
+    'owwwwwwddwwwwwwo',
+    'owwwwwwddwwwwwwo',
+    'owwwwwwddwwwwwwo',
+    'ossssssddssssssο'.replace('ο', 'o'),
+    '.oooooooooooooo.',
+    '.hhhhhhhhhhhhhhh'
+  ];
+  var FLOWERS = ['#f4d03f', '#ff6f91', '#ffffff', '#b58cff'];
+
+  function rect(c, x, y, w, h, col) { c.fillStyle = col; c.fillRect(x, y, w, h); }
+  function sprite(c, rows, ox, oy, pal) {
+    for (var j = 0; j < rows.length; j++) {
+      var r = rows[j];
+      for (var i = 0; i < r.length; i++) {
+        var ch = r[i];
+        if (ch === '.') continue;
+        var col = pal[ch];
+        if (col) rect(c, ox + i, oy + j, 1, 1, col);
+      }
+    }
+  }
+
+  /* ---------- map state ---------- */
+  var seed = 2026, mode = 'day', frame = 0;
+  var base, over, houses, dock, waters, foams, counts;
+  function idx(x, y) { return y * W + x; }
+  function inb(x, y) { return x >= 0 && y >= 0 && x < W && y < H; }
+  var DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+  function computeTerrain(s) {
+    var b = new Uint8Array(W * H), land = 0;
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        var nx = (x + 0.5 - W / 2) / (W / 2), ny = (y + 0.5 - H / 2) / (H / 2);
+        var d = Math.sqrt(nx * nx + ny * ny) + (fbm(x * 0.07 + 30, y * 0.07 + 30, s + 5) - 0.5) * 0.35;
+        var h = fbm(x * 0.11, y * 0.11, s) * 0.9 + 0.3 - d * 1.05;
+        var t = h < -0.12 ? 0 : h < 0.02 ? 1 : h < 0.10 ? 2 : h < 0.6 ? 3 : 4;
+        b[idx(x, y)] = t;
+        if (t >= 2) land++;
+      }
+    }
+    return { b: b, land: land };
+  }
+
+  function generate(start) {
+    var s = start, tries = 0, res;
+    for (;;) {
+      res = computeTerrain(s);
+      if (res.land >= 200 || tries > 20) break;
+      s++; tries++;
+    }
+    seed = s;
+    base = res.b;
+    over = new Array(W * H).fill(null);
+    var rnd = mulberry32(seed * 7919 + 13);
+    var x, y, dx, dy, i;
+
+    /* houses: flat grass with room for the doorstep */
+    houses = [];
+    var cands = [];
+    for (y = 2; y < H - 4; y++) {
+      for (x = 2; x < W - 3; x++) {
+        var ok = true;
+        for (dy = -1; dy <= 3 && ok; dy++) {
+          for (dx = -1; dx <= 2; dx++) {
+            if (base[idx(x + dx, y + dy)] !== 3) { ok = false; break; }
+          }
+        }
+        if (ok) cands.push({ x: x, y: y, s: Math.hypot(x + 1 - W / 2, y + 1 - H / 2) + rnd() * 9 });
+      }
+    }
+    cands.sort(function (a, b) { return a.s - b.s; });
+    var want = 4 + Math.floor(rnd() * 2);
+    cands.forEach(function (c) {
+      if (houses.length >= want) return;
+      var far = houses.every(function (h) { return Math.max(Math.abs(h.x - c.x), Math.abs(h.y - c.y)) >= 6; });
+      if (far) houses.push({ x: c.x, y: c.y, col: ROOFS[houses.length % ROOFS.length] });
+    });
+    houses.forEach(function (h) {
+      over[idx(h.x, h.y)] = 'house'; over[idx(h.x + 1, h.y)] = 'house';
+      over[idx(h.x, h.y + 1)] = 'house'; over[idx(h.x + 1, h.y + 1)] = 'house';
+    });
+
+    /* order houses as a nearest-neighbour chain so the paths link them */
+    var chain = [], pool = houses.slice();
+    if (pool.length) {
+      chain.push(pool.shift());
+      while (pool.length) {
+        var last = chain[chain.length - 1], bi = 0, bd = 1e9;
+        for (i = 0; i < pool.length; i++) {
+          var dd = Math.hypot(pool[i].x - last.x, pool[i].y - last.y);
+          if (dd < bd) { bd = dd; bi = i; }
+        }
+        chain.push(pool.splice(bi, 1)[0]);
+      }
+    }
+
+    function put(px, py) {
+      if (!inb(px, py)) return;
+      var t = base[idx(px, py)];
+      if ((t === 3 || t === 2) && over[idx(px, py)] !== 'house') over[idx(px, py)] = 'path';
+    }
+    function walk(x1, y1, x2, y2) {
+      var cx = x1, cy = y1;
+      put(cx, cy);
+      while (cx !== x2 || cy !== y2) {
+        var ax = Math.abs(x2 - cx), ay = Math.abs(y2 - cy);
+        if (ax > 0 && (ay === 0 || rnd() < ax / (ax + ay))) cx += Math.sign(x2 - cx);
+        else cy += Math.sign(y2 - cy);
+        put(cx, cy);
+      }
+    }
+    chain.forEach(function (h) { put(h.x, h.y + 2); put(h.x + 1, h.y + 2); });
+    for (i = 0; i + 1 < chain.length; i++) {
+      walk(chain[i].x, chain[i].y + 2, chain[i + 1].x, chain[i + 1].y + 2);
+    }
+
+    /* dock: nearest sandy shore to the first house, running out over shallow water */
+    dock = null;
+    var from = chain.length ? { x: chain[0].x, y: chain[0].y + 2 } : { x: W >> 1, y: H >> 1 };
+    var best = null, bscore = 1e9;
+    for (y = 0; y < H; y++) {
+      for (x = 0; x < W; x++) {
+        if (base[idx(x, y)] !== 2 || over[idx(x, y)]) continue;
+        for (i = 0; i < 4; i++) {
+          var nx2 = x + DIRS[i][0], ny2 = y + DIRS[i][1];
+          if (inb(nx2, ny2) && base[idx(nx2, ny2)] === 1) {
+            var sc = Math.hypot(x - from.x, y - from.y) + rnd() * 3;
+            if (sc < bscore) { bscore = sc; best = { x: x, y: y, dx: DIRS[i][0], dy: DIRS[i][1] }; }
+          }
+        }
+      }
+    }
+    if (best) {
+      if (chain.length) walk(from.x, from.y, best.x, best.y); else put(best.x, best.y);
+      over[idx(best.x, best.y)] = 'path';
+      var k = 1;
+      while (k <= 4) {
+        var px = best.x + best.dx * k, py = best.y + best.dy * k;
+        if (!inb(px, py) || base[idx(px, py)] > 1) break;
+        over[idx(px, py)] = 'dock';
+        k++;
+      }
+      dock = { horizontal: best.dx !== 0 };
+    }
+
+    /* trees, palms, flowers */
+    function nearHouse(px, py) {
+      return houses.some(function (h) { return px >= h.x - 1 && px <= h.x + 2 && py >= h.y - 1 && py <= h.y + 3; });
+    }
+    counts = { trees: 0, palms: 0, flowers: 0 };
+    for (y = 0; y < H; y++) {
+      for (x = 0; x < W; x++) {
+        var t = base[idx(x, y)], o = over[idx(x, y)], r = rnd();
+        if (o) continue;
+        if (t === 3 && !nearHouse(x, y)) {
+          var f = fbm(x * 0.18 + 50, y * 0.18 + 50, seed + 7);
+          if ((f > 0.55 && r < 0.7) || r < 0.03) { over[idx(x, y)] = 'tree'; counts.trees++; }
+          else if (r > 0.9) { over[idx(x, y)] = 'flower'; counts.flowers++; }
+        } else if (t === 2 && r < 0.07) {
+          over[idx(x, y)] = 'palm'; counts.palms++;
+        }
+      }
+    }
+
+    /* animated overlay lists */
+    waters = []; foams = [];
+    for (y = 0; y < H; y++) {
+      for (x = 0; x < W; x++) {
+        var tt = base[idx(x, y)];
+        if (tt > 1 || over[idx(x, y)] === 'dock') continue;
+        waters.push({ x: x, y: y, deep: tt === 0, r: hash(x, y, seed + 9), r2: hash(x, y, seed + 10), r3: hash(x, y, seed + 11) });
+        if (tt === 1) {
+          for (i = 0; i < 4; i++) {
+            var fx = x + DIRS[i][0], fy = y + DIRS[i][1];
+            if (inb(fx, fy) && base[idx(fx, fy)] >= 2) foams.push({ x: x, y: y, dx: DIRS[i][0], dy: DIRS[i][1] });
+          }
+        }
+      }
+    }
+
+    renderStatic();
+    document.getElementById('seed').value = seed;
+    document.getElementById('stats').textContent =
+      'Isla n.º ' + seed + ' · ' + houses.length + ' casas · ' + counts.trees + ' árboles · ' +
+      counts.palms + ' palmeras · ' + counts.flowers + ' flores';
+    draw();
+  }
+
+  /* ---------- static layer ---------- */
+  function drawBase(tx, ty) {
+    var t = base[idx(tx, ty)], o = over[idx(tx, ty)], ox = tx * T, oy = ty * T;
+    var pal = o === 'path' ? K.dirt : t === 0 ? K.deep : t === 1 ? K.shal : t === 2 ? K.sand : t === 3 ? K.grass : K.rock;
+    var i, j;
+    for (j = 0; j < T; j++) {
+      for (i = 0; i < T; i++) {
+        var r = hash(ox + i, oy + j, seed);
+        var col = pal[0];
+        if (r < 0.12) col = pal[1];
+        else if (r > 0.94 && pal[2]) col = pal[2];
+        rect(sx, ox + i, oy + j, 1, 1, col);
+      }
+    }
+    if (t === 4 && o !== 'path') {
+      var below = ty + 1 < H ? base[idx(tx, ty + 1)] : 0;
+      if (below !== 4) {
+        rect(sx, ox, oy + 5, T, 3, '#5d616e');
+        rect(sx, ox, oy + 5, T, 1, '#4a4d58');
+        for (i = 1; i < T; i += 3) rect(sx, ox + i, oy + 6, 1, 2, '#6d717e');
+      }
+    }
+    if (t === 3 && o !== 'path') {
+      for (j = 1; j < T; j++) {
+        for (i = 0; i < T; i++) {
+          if (hash(ox + i, oy + j, seed + 3) > 0.965) {
+            rect(sx, ox + i, oy + j, 1, 1, '#3e8a34');
+            rect(sx, ox + i, oy + j - 1, 1, 1, '#4c9a3c');
+          }
+        }
+      }
+    }
+  }
+
+  function drawDock(tx, ty) {
+    var ox = tx * T, oy = ty * T;
+    if (dock.horizontal) {
+      rect(sx, ox, oy + 1, T, 6, '#a97745');
+      rect(sx, ox + 2, oy + 1, 1, 6, '#8a5b30');
+      rect(sx, ox + 6, oy + 1, 1, 6, '#8a5b30');
+      rect(sx, ox, oy + 1, T, 1, '#6b4423');
+      rect(sx, ox, oy + 6, T, 1, '#6b4423');
+      rect(sx, ox, oy + 7, T, 1, 'rgba(0,0,0,0.2)');
+    } else {
+      rect(sx, ox + 1, oy, 6, T, '#a97745');
+      rect(sx, ox + 1, oy + 2, 6, 1, '#8a5b30');
+      rect(sx, ox + 1, oy + 6, 6, 1, '#8a5b30');
+      rect(sx, ox + 1, oy, 1, T, '#6b4423');
+      rect(sx, ox + 6, oy, 1, T, '#6b4423');
+      rect(sx, ox + 7, oy + 1, 1, T - 1, 'rgba(0,0,0,0.2)');
+    }
+  }
+
+  function renderStatic() {
+    var x, y;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) drawBase(x, y);
+    for (y = 0; y < H; y++) {
+      for (x = 0; x < W; x++) {
+        var o = over[idx(x, y)], ox = x * T, oy = y * T;
+        if (o === 'dock') drawDock(x, y);
+        else if (o === 'tree') sprite(sx, TREE, ox, oy, TREE_PAL);
+        else if (o === 'palm') sprite(sx, PALM, ox, oy, PALM_PAL);
+        else if (o === 'flower') {
+          for (var n = 0; n < 2; n++) {
+            var fx = 1 + Math.floor(hash(x, y, seed + 20 + n) * 6), fy = 1 + Math.floor(hash(x, y, seed + 30 + n) * 6);
+            rect(sx, ox + fx, oy + fy, 1, 1, FLOWERS[Math.floor(hash(x, y, seed + 40 + n) * FLOWERS.length)]);
+          }
+        }
+      }
+    }
+    houses.forEach(function (h) {
+      sprite(sx, HOUSE, h.x * T, h.y * T, {
+        o: '#2a2118', r: h.col[0], R: h.col[1], w: '#f1e4c3', b: '#7fc8f0',
+        d: '#6b4226', s: '#9a9a9a', h: 'rgba(0,0,0,0.18)'
+      });
+    });
+  }
+
+  /* ---------- animated layer and lighting ---------- */
+  function draw() {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(st, 0, 0);
+    var i, w;
+    for (i = 0; i < waters.length; i++) {
+      w = waters[i];
+      if ((frame + Math.floor(w.r * 8)) % 8 === 0) {
+        rect(ctx, w.x * T + 1 + Math.floor(w.r2 * 4), w.y * T + 2 + Math.floor(w.r3 * 4), 3, 1,
+          w.deep ? 'rgba(190,225,255,0.4)' : 'rgba(255,255,255,0.6)');
+      }
+    }
+    var shift = frame % 2;
+    for (i = 0; i < foams.length; i++) {
+      var f = foams[i], ox = f.x * T, oy = f.y * T;
+      for (var k = 0; k < T; k++) {
+        if ((k + frame) % 4 === 3) continue;
+        var px, py;
+        if (f.dx !== 0) { px = f.dx > 0 ? ox + T - 1 - shift : ox + shift; py = oy + k; }
+        else { py = f.dy > 0 ? oy + T - 1 - shift : oy + shift; px = ox + k; }
+        rect(ctx, px, py, 1, 1, 'rgba(255,255,255,0.75)');
+      }
+    }
+    if (mode !== 'day') {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = mode === 'dusk' ? '#f0b080' : '#5662b0';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.globalCompositeOperation = 'source-over';
+      if (mode === 'dusk') rect(ctx, 0, 0, cv.width, cv.height, 'rgba(255,120,60,0.10)');
+      if (mode === 'night') {
+        rect(ctx, 0, 0, cv.width, cv.height, 'rgba(10,20,60,0.14)');
+        houses.forEach(function (h) {
+          [3, 11].forEach(function (wx) {
+            rect(ctx, h.x * T + wx - 1, h.y * T + 7, 4, 4, 'rgba(255,224,138,0.28)');
+            rect(ctx, h.x * T + wx, h.y * T + 8, 2, 2, '#ffe08a');
+          });
+          rect(ctx, h.x * T + 6, h.y * T + 15, 4, 3, 'rgba(255,224,138,0.22)');
+        });
+      }
+    }
+  }
+
+  /* ---------- controls ---------- */
+  var seedInput = document.getElementById('seed');
+  document.getElementById('new').addEventListener('click', function () {
+    generate(Math.floor(Math.random() * 100000));
+  });
+  seedInput.addEventListener('change', function () {
+    var v = parseInt(seedInput.value, 10);
+    if (isNaN(v)) { seedInput.value = seed; return; }
+    generate(Math.max(0, Math.min(99999, v)));
+  });
+  var modeBtns = document.querySelectorAll('[data-mode]');
+  Array.prototype.forEach.call(modeBtns, function (b) {
+    b.addEventListener('click', function () {
+      mode = b.getAttribute('data-mode');
+      Array.prototype.forEach.call(modeBtns, function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+      draw();
+    });
+  });
+
+  generate(seed);
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    var last = 0;
+    var loop = function (ts) {
+      if (ts - last > 420) { last = ts; frame = (frame + 1) % 8; draw(); }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>

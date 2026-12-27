@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forge-bg: #0c0e13;
+  --color-forge-surface: #141821;
+  --color-forge-panel: #1a1f2b;
+  --color-forge-border: #272d3d;
+  --color-forge-accent: #e59a3a;
+  --color-forge-accent-hover: #f0ad52;
+  --color-forge-text: #e8ecf2;
+  --color-forge-muted: #8f99ad;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0c0e13;
+    color: #e8ecf2;
+    font-family: var(--font-sans);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #e59a3a;
+    outline-offset: 2px;
+  }
+}
+
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.checker-bg {
+  background-image:
+    linear-gradient(45deg, #1b202b 25%, transparent 25%),
+    linear-gradient(-45deg, #1b202b 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1b202b 75%),
+    linear-gradient(-45deg, transparent 75%, #1b202b 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: #131720;
+}
+
+.parchment-bg {
+  background-color: #efe7d6;
+  background-image: radial-gradient(circle at 50% 40%, #f7f1e3 0%, #e5dac3 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom sleek range slider */
+input[type="range"].forge-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #272d3d;
+  cursor: pointer;
+}
+
+input[type="range"].forge-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e59a3a;
+  border: 2px solid #0c0e13;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].forge-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].forge-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e59a3a;
+  border: 2px solid #0c0e13;
+  cursor: pointer;
+}

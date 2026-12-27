@@ -1,0 +1,445 @@
+﻿Avalord: prioridades e ideas
+Avalord es el continente al que lleva el barco del muelle de Puerto Bruma, y hoy solo existe como barco y letrero. Este documento fija qué construir primero y reúne ideas para decidir el tema.
+Punto de partida
+* El muelle ya tiene el barco “Avalord” y el letrero del puerto.
+* El mapa de Isla de Bruma mide 160 × 120 casillas, con 4 biomas: costa, bosque, pantano y montaña rocosa.
+* Hay 256 monstruos en la isla, repartidos por bioma, y una mazmorra con jefe.
+* El estilo visual es pixel art, y el terreno y los objetos se generan por código.
+Prioridades propuestas
+El orden va de lo que desbloquea todo lo demás a lo que se puede dejar para el final. Reordénalo como quieras.
+1. Viaje en barco: hablar con el capitán, pantalla de travesía y llegada a un puerto nuevo con zona segura.
+2. Mapa del continente: un mapa propio de unas 200 × 150 casillas con 3 o 4 biomas nuevos, reutilizando el generador actual.
+3. Monstruos y un jefe regional: 2 o 3 tipos por bioma, más fuertes que los de la isla.
+4. Pueblo y NPCs del puerto: tienda, herrero de nivel alto y un NPC que da las primeras misiones.
+5. Misiones y equipo: botín y recetas de crafteo de nivel superior.
+6. Mazmorra de Avalord: una nueva, con jefe final.
+7. Guardado y multijugador: que el continente se guarde y que los demás jugadores te vean allí.
+Los puntos 1 a 3 forman una primera versión jugable. Del 4 en adelante se puede sumar de a uno.
+Ideas de biomas y regiones
+Región
+	Ambiente
+	Qué la hace distinta
+	Desierto de Ceniza
+	Dunas, ruinas y esqueletos de barcos
+	Tormentas de arena que reducen la visión
+	Tundra de Escarcha
+	Nieve, lagos helados y pinos blancos
+	El hielo resbala al caminar
+	Tierras Volcánicas
+	Lava, roca negra y géiseres
+	La lava daña si pisas el borde
+	Selva de Cristal
+	Bosque con árboles que brillan de noche
+	Hongos y cristales que se pueden recolectar
+	Ciudad Hundida
+	Ruinas medio cubiertas por el mar
+	Zona de alto nivel con tesoros y el jefe final
+	Campos de Valdor
+	Praderas, trigales, granjas y caminos de tierra
+	Zona tranquila para empezar, con lobos y bandidos en los caminos
+	Una buena base es empezar con los tres primeros y dejar la selva y la ciudad hundida para una segunda etapa. El puerto de llegada iría en la costa, entre el desierto y la tundra.
+Ideas de monstruos y jefes
+Región
+	Monstruos
+	Jefe regional
+	Desierto de Ceniza
+	Escorpión gigante, momia, gusano de arena
+	Faraón de las Dunas
+	Tundra de Escarcha
+	Lobo de hielo, yeti, espíritu helado
+	Reina de la Ventisca
+	Tierras Volcánicas
+	Slime de magma, golem de obsidiana, salamandra
+	Dragón Ceniciento
+	Selva de Cristal
+	Mariposa venenosa, ent cristalino, jaguar
+	Guárdián de la Selva
+	Ciudad Hundida
+	Ahogado, medusa, caballero abisal
+	Kraken de Avalord
+	Cada monstruo nuevo necesita su dibujo en pixel art, igual que los de la isla. Una forma rápida de empezar es reutilizar las formas actuales con otros colores (por ejemplo, el slime en rojo para el magma) y dibujar solo a los jefes.
+Ideas de misiones, historia y sistemas
+Historia
+* Avalord era un reino que desapareció bajo la bruma. La isla es lo único que quedó a flote, y por eso se llama Isla de Bruma.
+* Cada jefe regional guarda un fragmento de una carta náutica. Con los cinco se abre la Ciudad Hundida.
+Misiones
+* Cazar un número de monstruos de una región.
+* Recolectar cristales, cenizas o pieles para el herrero del puerto.
+* Escoltar a un NPC desde el puerto hasta un campamento.
+Sistemas
+* Un mapa del continente que se va revelando a medida que lo recorres.
+* Una monta, como un camello o un lobo, para cruzar regiones grandes.
+* Clima por región: tormenta de arena, ventisca y lluvia de ceniza.
+* Pesca en el puerto como actividad tranquila entre combates.
+* Un nivel mínimo para zarpar, de modo que la isla siga teniendo sentido.
+Preguntas por decidir
+* ☐ ¿Qué tema tendrá el continente: desierto, hielo, volcanes, selva o una mezcla?   tambien escombro ciudades antiguas  con portales destruidos.
+* ☐ ¿Se llega en una pantalla de viaje o el jugador cruza el mar en el barco? que cruce en barco y que tenga una musica de fondo mientras zarpa con unas notas y palabras .
+* ☐ ¿Avalord es otro mapa dentro del juego o se une al mapa actual? otro mapa.
+* ☐ ¿Qué nivel mínimo se pide para zarpar?  nvl25.
+* ☐ ¿Cuántos jefes regionales tendrá la primera versión?   20   atakes basicos pero unicos .
+* ☐ ¿Se mantiene el multijugador, o primero se hace una versión para un solo jugador?   un solo jugador.
+CREAR primero el modelo del continente mas grande que el el de la isla por lo cual seria como minimo 100 veses mas grande y maximo 500 veces 
+
+
+Historia de Avalord
+La historia se reparte en cuatro tipos. Cada uno cumple una función distinta y llega al jugador de forma distinta.
+Tipo
+	Para qué sirve
+	Cómo llega al jugador
+	Recompensa
+	Principal
+	Forma al jugador: sus decisiones cambian quién es y con quién se alía
+	Empieza al llegar al puerto y avanza por actos
+	Habilidades, títulos, equipo único y acceso a regiones
+	Secundaria
+	Da experiencia y muestra el mundo
+	Se pide a NPCs o en tablones de los pueblos y queda en el diario
+	Experiencia, oro y materiales
+	Oculta
+	Premia al que hizo algo concreto
+	Se anuncia solo al jugador que cumple las condiciones; antes de eso no existe para nadie
+	Objetos raros, atajos y finales distintos
+	Evento del continente
+	Hace que el mundo cambie por sí solo
+	Ocurre en todo Avalord según el calendario y las decisiones del jugador
+	Recompensas por participar y cambios en las ciudades
+	Reinos y facciones
+Avalord reúne siete grupos. Sus choques dan material a las misiones y a los eventos. Los nombres son propuestas para cambiar.
+Grupo
+	Quién es
+	Qué quiere
+	Dónde vive
+	Reino de Valdor
+	Rey, princesa, nobles y guardias
+	Mantener el trono y retomar el norte
+	Capital amurallada en el centro
+	Reino de Nerhim
+	Rey guerrero y su ejército
+	Controlar los pasos de montaña y las minas
+	Tundra y montañas heladas
+	Reino de Karzan
+	Señores de las forjas
+	Armas nuevas con el fuego de los volcanes
+	Tierras volcánicas
+	Iglesia de la Aurora
+	Sacerdotes e inquisidores
+	Cazar a los demonios y sellar los portales
+	Catedral en la capital y capillas en los pueblos
+	Elfos del Árbol Madre
+	Guardianes del árbol más grande del continente
+	Que nadie toque el bosque antiguo
+	Ciudad dentro del Árbol Madre
+	Dragones
+	Uno de hielo y uno de fuego
+	Ser dejados en paz, o dominar
+	Montañas heladas y volcán
+	Demonios
+	Criaturas que cruzan los portales rotos
+	Abrir los portales del todo
+	Ciudades antiguas en ruinas
+	El Mercado Gris
+	Organización criminal que captura gente y la vende como esclava
+	Dinero y protección, comerciando con algunos nobles e incluso inquisidores
+	Escondites en puertos, caminos y bajo las ciudades
+	Historia principal: la que forma al jugador
+El jugador llega a nivel 25 sin pasado en Avalord. La historia lo moldea con tres decisiones grandes, y cada una cambia su título, sus aliados y sus habilidades.
+1. Acto 1, el naufragio: el barco naufraga antes de llegar. El jugador elige en qué costa despierta, y el pueblo más cercano le da a conocer a la primera facción.
+2. Acto 2, los reinos en guerra: viaja entre Valdor, Nerhim y Karzan. Puede unir a los reinos, apoyar a uno o dejarlos pelear, y cada camino abre una cadena de misiones distinta.
+3. Acto 3, los portales rotos: en las ciudades antiguas descubre que los demonios salen de portales destruidos y que la Iglesia oculta de dónde vienen.
+4. Acto 4, los dragones y el Árbol Madre: los elfos y los dragones guardan las piezas para sellar los portales. Hay que ganarse su confianza o quitársela.
+5. Acto 5, la Ciudad Hundida: el final cambia según los bandos que eligió y a quién dejó con vida.
+Los 20 jefes se reparten entre estos actos: unos 4 por acto, cada uno con ataques básicos pero únicos.
+Introducción: el naufragio
+Es lo primero que vive el jugador al subir al barco. Reemplaza la elección directa de facción y explica por qué no aparece de la nada en la capital de un reino.
+1. Zarpar: el barco sale del muelle con música de fondo, y aparecen notas y palabras sobre el mar.
+2. El ataque: un monstruo desconocido surge del interior de la isla, arrasa con todo y lanza un ataque contra el barco. Falla, pero la onda de olas parte el barco por la mitad.
+3. Ahogarse: el jugador ve la superficie del mar desde abajo, pierde el conocimiento poco a poco y cierra los ojos.
+4. Misión cumplida: suena un sonido de logro y aparece un cuadro que pregunta dónde despierta. Se elige la costa de un bioma, no una facción.
+5. Despertar: una transición de imágenes png y voces muestra al jugador abriendo los ojos, mientras un espíritu le pide que despierte.
+6. El espíritu: al terminar la transición, el juego vuelve a correr. El espíritu ya no habla: huye hacia el pueblo más cercano de una facción.
+Cómo se comporta el espíritu
+* Se mantiene a unos 3 o 4 pasos del jugador y se aleja si este se acerca.
+* Si el jugador se queda quieto, retrocede o se va a otro lado, el espíritu vuelve a buscarlo y lo sigue a esa distancia.
+* Desaparece sin avisar cuando el jugador llega a las afueras del pueblo.
+Costa elegida
+	Pueblo más cercano
+	Primera facción que conoce
+	Desierto de Ceniza
+	Aldea costera de Valdor
+	Reino de Valdor
+	Tundra de Escarcha
+	Fuerte de Nerhim
+	Reino de Nerhim
+	Tierras Volcánicas
+	Forja de Karzan
+	Reino de Karzan
+	Ruinas de la costa oeste
+	Capilla de la Iglesia
+	Iglesia de la Aurora
+	Campos de Valdor
+	Aldea campesina
+	Reino de Valdor, a través de sus granjeros y guardias
+	La capital de Valdor queda tierra adentro: el jugador llega a ella caminando más adelante en la historia.
+Misiones secundarias
+Son la fuente principal de experiencia fuera de los combates. Se piden a los NPCs o en el tablón de cada pueblo, y quedan anotadas en el diario.
+* Cada pueblo tiene de 3 a 5 misiones propias, con su historia corta.
+* Algunas se repiten cada día, como cazar o recolectar, para tener experiencia constante.
+* Las que ayudan a una facción suben la reputación con ella.
+Misiones ocultas
+No aparecen en el diario, en el mapa ni en ningún diálogo hasta que el jugador cumple las condiciones. En ese momento el juego se lo anuncia solo a él, y puede aceptar o rechazar.
+* El juego revisa las condiciones en segundo plano mientras se juega.
+* Si el jugador rechaza, la misión se cierra y puede tener consecuencias, por ejemplo que un NPC lo recuerde.
+* Como el juego es de un solo jugador, cada partida guarda qué misiones ocultas ya se anunciaron.
+Condición que se revisa
+	Misión que se anuncia
+	Dejó con vida a un demonio herido
+	Un demonio le pide ayuda para volver a su portal
+	Visitó una ruina de noche con una antorcha
+	Un fantasma le encarga recuperar su cuerpo
+	Tiene reputación alta con los elfos y nivel 40
+	La reina elfa le pide ser el guardián del Árbol Madre
+	Rechazó una orden de la Iglesia tres veces
+	Un inquisidor desertor le ofrece unirse a la resistencia
+	Derrotó a un jefe sin recibir daño
+	Un mercader secreto le abre una tienda con objetos raros
+	Eventos del continente
+Suceden en todo Avalord, con o sin el jugador. Un aviso en pantalla indica cuándo empiezan, dónde ocurren y cuánto duran. El jugador puede participar, mirar de lejos o evitarlos.
+Evento
+	Qué pasa en el mapa
+	Qué puede hacer el jugador
+	Cacería de demonios de la Iglesia
+	Inquisidores recorren los pueblos y queman casas sospechosas; aparecen demonios en las calles
+	Ayudar a la Iglesia, proteger a los acusados o cazar demonios por su cuenta
+	Guerra entre reinos
+	Dos ejércitos chocan en un paso de montaña; los guardias cierran las puertas de las ciudades
+	Unirse a un bando, llevar suministros o robar al perdedor
+	Cierre de portales
+	Un portal roto se abre y salen oleadas de demonios
+	Defender la zona hasta que se apague
+	Ataque de dragón
+	El dragón baja de su montaña y quema una aldea
+	Enfrentarlo o evacuar a los aldeanos
+	Festival del rey
+	La capital se llena de puestos y música
+	Misiones cortas y recompensas, con una conspiración de fondo
+	Cada evento deja huella: una ciudad puede cambiar de dueño, un pueblo puede quedar en ruinas o los precios de las tiendas pueden subir mientras dura la guerra.
+Habitantes y globos de diálogo
+El continente está lleno de gente que se mueve por su cuenta y habla en globos, como en un manga.
+* Roles: aldeanos, guardias, nobles, mercaderes, sacerdotes, inquisidores, elfos, soldados, el rey y la princesa.
+* Rutinas: cada NPC tiene un horario sencillo: de día trabaja, al atardecer va a la taberna y de noche duerme en su casa. Los guardias patrullan las murallas.
+* Globos: al acercarse el jugador, el NPC dice una frase en un globo con cola sobre su cabeza. Algunos hablan entre ellos y se responden por turnos.
+* El mundo reacciona: durante una guerra o una cacería, los aldeanos huyen y los guardias cambian lo que dicen.
+* Rendimiento: solo se mueven los NPCs que están cerca del jugador. Los demás se calculan cuando se acerca a ellos.
+Los personajes importantes (rey, princesa, inquisidor mayor, reina elfa) tienen diálogos largos con opciones. Los demás usan frases cortas.
+Lugares y estructuras
+Lugar
+	Región
+	Papel en la historia
+	Capital de Valdor, con murallas que la rodean
+	Centro
+	Corte del rey, la princesa y los nobles; catedral de la Iglesia
+	Castillo real
+	Dentro de la capital
+	Intrigas políticas y la misión principal del Acto 2
+	Casas nobles y mansiones
+	Capital y ciudades grandes
+	Misiones ocultas y conspiraciones
+	Ciudades y aldeas con muralla de madera o piedra
+	Todo el continente
+	Tablones de misiones, tiendas y refugio durante los eventos
+	Árbol Madre
+	Bosque antiguo
+	Ciudad de los elfos dentro de un árbol gigante; sus raíces forman la entrada
+	Árboles antiguos
+	Bosque antiguo
+	Guías del mapa y zonas con criaturas poderosas
+	Montañas heladas
+	Tundra
+	Guarida del dragón de hielo y fortalezas de Nerhim
+	Volcán
+	Tierras volcánicas
+	Guarida del dragón de fuego y forjas de Karzan
+	Ciudades antiguas en ruinas
+	Desierto y costas
+	Portales rotos, demonios y escombros con tesoros
+	Ciudad Hundida
+	Costa oeste
+	Escenario del final
+	Los árboles gigantes, las murallas y los castillos se dibujan como objetos grandes de pixel art sobre el mapa, igual que las casas de la isla.
+Compañeros temporales
+En algunas misiones un personaje se une al jugador y forma equipo con él. No se queda para siempre: la historia lo separa del jugador, y esa pérdida también afecta al jugador.
+Tamaño del equipo: el jugador puede ir con hasta 2 compañeros a la vez. En las misiones ocultas el límite sube a 3.
+Cómo afectan al jugador
+* Cada compañero comenta lo que pasa mientras viaja con el jugador, y esos diálogos tienen efectos reales, no son solo adorno.
+* Cada compañero tiene una afinidad que sube o baja según las decisiones del jugador. Con afinidad alta da bonificaciones y con afinidad baja puede dejar el equipo.
+* Lo que dice un compañero puede cambiar el resultado de un diálogo, abrir una misión o cerrar una opción.
+Compañero
+	Cómo habla
+	Efecto de sus diálogos en el jugador
+	Soldado veterano de Valdor
+	Serio, da consejos de combate
+	Sube la defensa un tiempo después de escucharlo
+	Sacerdotisa de la Aurora
+	Reza y pide compasión
+	Cura un poco, pero baja su afinidad si el jugador ayuda a un demonio
+	Cazadora libre
+	Sarcástica, propone robar y saquear
+	Da más oro, pero baja la reputación con la corona
+	Joven elfo
+	Curioso, hace preguntas sobre todo
+	Revela misiones secundarias y lugares ocultos
+	Cómo se pierden
+* Muere: un demonio lo mata durante una misión.
+* Es capturado: el Mercado Gris lo captura y lo vende como esclavo a un noble o a un inquisidor.
+* Algunos finales son inevitables por el guion. Otros dependen de lo que el jugador haga o deje de hacer.
+Consecuencias para el jugador
+* Pierde las bonificaciones del compañero y queda un efecto de duelo o de culpa durante un tiempo.
+* Si fue capturado, aparece una misión de rescate. Si el jugador la ignora, el compañero reaparece después como esclavo en la mansión de un noble.
+* Descubrir que nobles e inquisidores comercian con esclavos conecta con el Acto 3 y con las misiones ocultas de rebeldía contra la Iglesia.
+Estadísticas, equipaje y grimorios
+El jugador puede abrir la ficha de cada compañero para verlo y mejorarlo.
+Ficha del compañero
+* Nivel, vida, maná, ataque, defensa y afinidad con el jugador.
+* Equipo que lleva puesto: arma, armadura y accesorio.
+* Equipaje propio, de unos 12 espacios (propuesta).
+* Habilidades que conoce, activas y pasivas.
+Qué se le puede dar
+* Pociones, que usa solo cuando su vida o su maná baja.
+* Equipo mejorado, que sube sus estadísticas.
+* Grimorios, que le enseñan una habilidad nueva y se gastan al usarlos.
+Grimorios y habilidades
+Tipo
+	Activa (ejemplo)
+	Pasiva (ejemplo)
+	Alcance
+	Ataque
+	Tajo de fuego
+	Golpes críticos más frecuentes
+	Individual o en área
+	Refuerzo
+	Grito de guerra, sube el ataque del equipo
+	Aura de valor, sube el ataque siempre
+	Individual o en área
+	Apoyo
+	Luz sanadora
+	Rezo constante, recupera vida poco a poco
+	Individual o en área
+	Defensa
+	Escudo de piedra
+	Piel de hierro, baja el daño recibido
+	Individual o en área
+	* Cada compañero solo aprende los grimorios que van con su estilo: un soldado no aprende rezos de curación.
+* Tiene un número limitado de espacios de habilidad, por ejemplo 2 activas y 2 pasivas (propuesta), así que el jugador elige qué enseñarle.
+* Las habilidades activas las usa él solo según la situación, como curar cuando alguien está herido.
+* Si el compañero muere o es capturado, el equipo y los grimorios que le diste se quedan con él. Se recuperan al rescatarlo o al encontrar su cuerpo, así que invertir en un compañero tiene un riesgo.
+Economía
+Hay cinco monedas, cada una 100 veces más valiosa que la anterior.
+Moneda
+	Valor en cobres
+	Para qué sirve
+	Cobre de Bruma
+	1
+	Comida, pociones básicas y propinas
+	Plata de Valdor
+	100
+	Posadas, armas y armaduras comunes, y reparaciones
+	Oro del Alba
+	10,000
+	Equipo bueno, monturas y grimorios
+	Cristal de Avalord
+	1,000,000
+	Equipo raro y sobornos grandes, como el rescate de un compañero
+	Corona Antigua
+	100,000,000
+	Casi solo se encuentra en ruinas y jefes finales, y sirve para objetos legendarios
+	* El cobre viene de la isla donde empieza el jugador, la plata y el oro vienen del reino de Valdor, y la Corona Antigua es la moneda del Avalord perdido.
+* Las monedas se cambian entre sí en cualquier tienda, siempre a ese valor.
+* El jugador ve las cinco en la bolsa, y el juego las junta solo: 100 cobres pasan a 1 plata.
+Mascotas y espíritus
+Además de los compañeros, el jugador puede llevar una criatura a su lado. Puede ser un animal, una bestia, un monstruo o un espíritu. La mascota ocupa un espacio aparte: hasta 2 compañeros y 1 mascota a la vez (propuesta).
+Cómo se consigue
+* Domar: se debilita a la criatura en combate y se usa un objeto de doma que depende de su tipo, como cebo, cuerda o sal. Sirve para animales, bestias y algunos monstruos.
+* Contrato: se hace con un ritual, un altar o un grimorio. Es la vía de los espíritus y de los monstruos poderosos, que antes piden una prueba.
+* Ayuda: si el jugador salva o ayuda a una criatura en una misión, esta decide acompañarlo. Con este vínculo la afinidad empieza alta.
+Qué determina sus estadísticas
+Sus atributos dependen de tres cosas: su tipo, su rareza y su clasificación de peligro.
+Tipo
+	Cómo es
+	Animal
+	Equilibrado, fácil de conseguir y barato de mantener
+	Bestia
+	Mucha vida y ataque; las grandes se pueden montar
+	Monstruo
+	Ataque muy alto, pero se rebela si la afinidad baja
+	Espíritu
+	Poca vida y habilidades mágicas y pasivas; no muere, se disipa un tiempo
+	
+
+Rareza
+	Efecto en las estadísticas base (propuesta)
+	Común
+	Normales
+	Rara
+	Un 30% más altas
+	Épica
+	Un 70% más altas
+	Legendaria
+	El doble, con una habilidad única
+	
+
+Clasificación de peligro
+	Qué significa
+	D, inofensivo
+	Cualquier jugador puede domarlo
+	C, riesgo bajo
+	Pide nivel medio
+	B, riesgo alto
+	Pide nivel alto y un objeto de doma raro
+	A, peligro mayor
+	Pide un contrato caro y una prueba
+	S, calamidad
+	Solo se consigue con un jefe o una misión oculta
+	Cuanto más alta es la clasificación, más poder tiene la criatura, más exige para conseguirla y más afinidad necesita para no rebelarse.
+Nivel y uso
+* La mascota sube de nivel con la experiencia del jugador. Su tope de nivel depende de la rareza y de la clasificación.
+* Las bestias grandes se pueden montar: ganan velocidad y cruzan terrenos como hielo o lava según su tipo.
+* El jugador puede ver su ficha, darle pociones y equipo ligero, y enseñarle habilidades con grimorios, igual que a los compañeros.
+Bolsas mágicas y bolsillos
+Son objetos que aumentan el espacio de carga del jugador. Su tamaño depende de su clasificación y su rareza, y son muy caras: están pensadas para ser una de las compras más grandes del juego.
+Clasificación
+	Rareza
+	Objeto
+	Espacios extra (propuesta)
+	Precio
+	D
+	Común
+	Bolsillo cosido
+	+5
+	5 Oro del Alba
+	C
+	Rara
+	Bolsa encantada
+	+12
+	2 Cristales de Avalord
+	B
+	Épica
+	Bolsa dimensional
+	+25
+	10 Cristales de Avalord
+	A
+	Legendaria
+	Bolsa del Viajero Eterno
+	+50
+	1 Corona Antigua
+	S
+	Única
+	Bolsa sin Fondo
+	+100
+	No se vende: solo se consigue con un jefe o una misión oculta
+	* Como referencia, una poción básica cuesta unos 50 cobres, así que un bolsillo común vale lo mismo que 1,000 pociones.
+* El jugador puede llevar hasta 3 bolsas a la vez (propuesta).
+* Las tiendas las compran a solo una décima parte del precio, así que comprarlas es una decisión seria.
+* El Mercado Gris vende algunas más baratas, pero pueden ser robadas o venir malditas.
+* Los compañeros y las mascotas pueden recibir bolsillos pequeños para ampliar su equipaje.
+ /

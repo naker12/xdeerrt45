@@ -1,0 +1,6 @@
+{
+  "name": "Forja Pixelada",
+  "description": "Estudio interactivo para diseñar, editar y exportar espadas pixeladas en 2D y modelos vóxel 3D listos para videojuegos RPG.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
