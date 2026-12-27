@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
 import { ExportPanel } from './components/ExportModal';
+import { InventoryView } from './components/InventoryView';
 import { PixelEditor2D } from './components/PixelEditor2D';
 import { SwordGallery } from './components/SwordGallery';
 import { ALL_ASSETS, clonePixels } from './data/swords';
@@ -11,12 +12,12 @@ import type {
   SwordPreset,
 } from './types/sword';
 
-type AppView = 'gallery' | 'editor2d' | 'export';
+type AppView = 'inventory' | 'gallery' | 'editor2d' | 'export';
 
 const INITIAL_ASSET = ALL_ASSETS[0]; // Mar Profundo
 
 export default function App() {
-  const [view, setView] = useState<AppView>('gallery');
+  const [view, setView] = useState<AppView>('inventory');
   const [activeCategory, setActiveCategory] = useState<'todos' | AssetCategory>('todos');
   const [dayMode, setDayMode] = useState<DayTimeMode>('day');
   const [activePresetId, setActivePresetId] = useState<string>(INITIAL_ASSET.id);
@@ -75,13 +76,18 @@ export default function App() {
   }, [activePreset, basePixels]);
 
   const navItems: { id: AppView; label: string }[] = [
+    { id: 'inventory', label: 'Inventario' },
     { id: 'gallery', label: 'Catálogo' },
     { id: 'editor2d', label: 'Editor 2D' },
     { id: 'export', label: 'Exportar' },
   ];
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#0c0e13] text-[#e8ecf2]">
+    <div
+      className={`flex h-screen flex-col overflow-hidden text-[#e8ecf2] ${
+        view === 'inventory' ? 'bg-transparent' : 'bg-[#0c0e13]'
+      }`}
+    >
       {/* Strict 3-zone Top Bar Contract */}
       <header className="z-30 flex h-16 shrink-0 items-center justify-between gap-8 border-b border-[#222735] bg-[#0c0e13] px-6">
         <button
@@ -134,6 +140,8 @@ export default function App() {
       </header>
 
       <main className="relative min-h-0 flex-1 overflow-hidden">
+        {view === 'inventory' && <InventoryView />}
+
         {view === 'gallery' && (
           <SwordGallery
             activePresetId={activePresetId}
